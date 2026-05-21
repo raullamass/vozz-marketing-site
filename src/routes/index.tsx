@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Crosshair, Brain, Target, Compass, RefreshCw, Zap, TrendingUp } from "lucide-react";
-import heroFounder from "@/assets/hero-founder.jpg";
 import founderStrategist from "@/assets/founder-strategist.jpg";
 import caseOrofacial from "@/assets/case-orofacial.jpg";
 import caseVeicular from "@/assets/case-veicular.jpg";
@@ -92,30 +91,30 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="relative pt-32 pb-20 lg:pt-40 lg:pb-28">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
-        <div className="relative z-10">
+    <section id="top" className="relative pt-24 pb-16 lg:pt-32 lg:pb-20">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="relative z-10 max-w-4xl">
           <h1 className="font-display font-bold uppercase leading-[0.95] tracking-tight text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
             Sua empresa<br />
             não precisa de<br />
             mais posts.<br />
             <span className="text-primary">Precisa de<br />mais mercado.</span>
           </h1>
-          <p className="mt-8 max-w-md text-base text-muted-foreground leading-relaxed">
+          <p className="mt-6 max-w-md text-base text-muted-foreground leading-relaxed">
             O mercado só escuta quem sabe ocupar espaço. Transformamos a sua marca na única VOZZ dentro da mente do seu cliente e escalamos o{" "}
             <span className="text-foreground underline underline-offset-4 decoration-primary">seu faturamento.</span>
           </p>
 
           <a
             href="#cta"
-            className="group mt-10 inline-flex items-center justify-between gap-6 bg-primary hover:bg-primary-hover transition-colors px-8 py-5 text-sm uppercase tracking-[0.2em] font-semibold text-primary-foreground min-w-[360px]"
+            className="group mt-8 inline-flex items-center justify-between gap-6 bg-primary hover:bg-primary-hover transition-colors px-8 py-5 text-sm uppercase tracking-[0.2em] font-semibold text-primary-foreground min-w-[360px]"
             style={{ boxShadow: "var(--shadow-red)" }}
           >
             Assumir o Controle do Mercado
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </a>
 
-          <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-6 max-w-2xl">
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-6 max-w-2xl">
             {[
               { v: "+127%", l: "Aumento médio\nem faturamento" },
               { v: "+312%", l: "Geração média\nde leads" },
@@ -129,20 +128,6 @@ function Hero() {
             ))}
           </div>
         </div>
-
-        <div className="relative">
-          <div className="relative aspect-[3/4] overflow-hidden">
-            <img
-              src={heroFounder}
-              alt="Raul Lamas — Fundador da VOZZ"
-              width={900}
-              height={1200}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-background/10 to-background/60" />
-            <FrequencyLine />
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -152,10 +137,10 @@ function Hero() {
 
 function Manifesto() {
   return (
-    <section className="border-t border-border/60 py-24 lg:py-32">
+    <section className="border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="01" label="O Manifesto" />
-        <div className="mt-12 grid lg:grid-cols-12 gap-12">
+        <div className="mt-8 grid lg:grid-cols-12 gap-12">
           <h2 className="lg:col-span-6 font-display font-bold uppercase text-4xl lg:text-5xl xl:text-6xl leading-[1.02]">
             O marketing virou um circo. Nós somos <span className="text-primary">os adultos na sala.</span>
           </h2>
@@ -206,13 +191,13 @@ function Problem() {
     },
   ];
   return (
-    <section id="serviços" className="bg-surface border-t border-border/60 py-24 lg:py-32">
+    <section id="serviços" className="bg-surface border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="02" label="O Problema do Mercado" />
-        <h2 className="mt-10 font-display font-bold uppercase text-3xl lg:text-5xl leading-[1.05] max-w-4xl">
+        <h2 className="mt-8 font-display font-bold uppercase text-3xl lg:text-5xl leading-[1.05] max-w-4xl">
           Por que seu marketing atual é um <span className="text-primary">centro de custos?</span>
         </h2>
-        <div className="mt-16 grid md:grid-cols-3 gap-px bg-border">
+        <div className="mt-12 grid md:grid-cols-3 gap-px bg-border">
           {cards.map((c) => (
             <div key={c.n} className="bg-surface-2 p-8 lg:p-10 flex flex-col gap-6">
               <c.icon className="h-7 w-7 text-primary stroke-[1.25]" />
@@ -232,10 +217,10 @@ function Problem() {
 
 function Solution() {
   return (
-    <section className="border-t border-border/60 py-24 lg:py-32">
+    <section className="border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="03" label="O que a VOZZ faz" />
-        <div className="mt-12 grid lg:grid-cols-12 gap-12 items-start">
+        <div className="mt-8 grid lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5">
             <h2 className="font-display font-bold uppercase text-4xl lg:text-5xl xl:text-6xl leading-[1.02]">
               Não vendemos serviços. Construímos <span className="text-primary">monopólios mentais.</span>
@@ -323,13 +308,13 @@ function CaseCard({
 
 function Cases() {
   return (
-    <section id="cases" className="bg-surface border-t border-border/60 py-24 lg:py-32">
+    <section id="cases" className="bg-surface border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="04 / 05" label="Resultados e Cases" />
-        <h2 className="mt-10 font-display font-bold uppercase text-3xl lg:text-5xl leading-[1.05] max-w-4xl">
+        <h2 className="mt-8 font-display font-bold uppercase text-3xl lg:text-5xl leading-[1.05] max-w-4xl">
           Estudos de caso:<br />O poder do <span className="text-primary">controle narrativo.</span>
         </h2>
-        <div className="mt-16 grid lg:grid-cols-2 gap-8">
+        <div className="mt-12 grid lg:grid-cols-2 gap-8">
           <CaseCard
             num="Case 1"
             title="A Mudança de Polaridade"
@@ -366,10 +351,10 @@ function Method() {
     { n: "04", icon: TrendingUp, title: "Escala e Dominação", text: "Otimização implacável baseada em CAC (Custo de Aquisição) e LTV. Cortamos o que sangra o caixa e injetamos orçamento no que traz lucro." },
   ];
   return (
-    <section id="método" className="border-t border-border/60 py-24 lg:py-32">
+    <section id="método" className="border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="06" label="O Método" />
-        <div className="mt-12 grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-20 items-start">
+        <div className="mt-8 grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-20 items-start">
           <h2 className="font-display font-bold uppercase text-4xl lg:text-5xl xl:text-6xl leading-[1.02]">
             O protocolo VOZZ de <span className="text-primary">crescimento.</span>
           </h2>
@@ -399,10 +384,10 @@ function Method() {
 
 function Founder() {
   return (
-    <section id="sobre" className="bg-surface border-t border-border/60 py-24 lg:py-32">
+    <section id="sobre" className="bg-surface border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="07" label="A mente por trás da máquina" />
-        <div className="mt-12 grid lg:grid-cols-12 gap-12 items-start">
+        <div className="mt-8 grid lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5">
             <div className="aspect-[4/5] overflow-hidden">
               <img src={founderStrategist} alt="Raul Lamas — Fundador da VOZZ" loading="lazy" className="w-full h-full object-cover grayscale-[20%]" />
@@ -438,14 +423,14 @@ function Founder() {
 
 function FinalCTA() {
   return (
-    <section id="cta" className="relative border-t border-border/60 py-24 lg:py-36 overflow-hidden">
+    <section id="cta" className="relative border-t border-border/60 py-20 lg:py-28 overflow-hidden">
       <div
         className="absolute inset-0 opacity-30 pointer-events-none"
         style={{ background: "radial-gradient(circle at 80% 50%, oklch(0.58 0.23 25 / 0.25), transparent 60%)" }}
       />
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 relative">
         <SectionLabel num="08" label="O Convite" />
-        <div className="mt-12 grid lg:grid-cols-12 gap-12 items-center">
+        <div className="mt-8 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
             <h2 className="font-display font-bold uppercase text-4xl lg:text-5xl xl:text-6xl leading-[1.02]">
               Sua cadeira na mesa dos <span className="text-primary">adultos</span> está reservada.
@@ -479,7 +464,7 @@ function FinalCTA() {
 
 function Footer() {
   return (
-    <footer className="border-t border-border/60 py-10">
+    <footer className="border-t border-border/60 py-8">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-6 text-xs uppercase tracking-[0.2em] text-muted-foreground">
         <a href="#top" className="font-display font-bold text-lg text-foreground">
           VO<span className="text-primary">Z</span>Z
