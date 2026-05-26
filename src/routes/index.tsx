@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Crosshair, Brain, Target, Compass, RefreshCw,
 import founderStrategist from "@/assets/founder-strategist.jpg";
 import caseOrofacial from "@/assets/case-orofacial.jpg";
 import caseVeicular from "@/assets/case-veicular.jpg";
+import vozzLogo from "@/assets/vozz-logo.jpeg";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -66,8 +67,8 @@ function Header() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/70 border-b border-border/60">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
-        <a href="#top" className="font-display font-bold text-2xl tracking-tight">
-          VO<span className="text-primary">Z</span>Z
+        <a href="#top" aria-label="VOZZ" className="flex items-center">
+          <img src={vozzLogo} alt="VOZZ" className="h-10 w-10 rounded-full object-cover" />
         </a>
         <nav className="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.25em] text-muted-foreground">
           {nav.map((n) => (
@@ -310,7 +311,7 @@ function Cases() {
   return (
     <section id="cases" className="bg-surface border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <SectionLabel num="04 / 05" label="Resultados e Cases" />
+        <SectionLabel num="04" label="Resultados e Cases" />
         <h2 className="mt-8 font-display font-bold uppercase text-3xl lg:text-5xl leading-[1.05] max-w-4xl">
           Estudos de caso:<br />O poder do <span className="text-primary">controle narrativo.</span>
         </h2>
@@ -353,7 +354,7 @@ function Method() {
   return (
     <section id="método" className="border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <SectionLabel num="06" label="O Método" />
+        <SectionLabel num="05" label="O Método" />
         <div className="mt-8 grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-20 items-start">
           <h2 className="font-display font-bold uppercase text-4xl lg:text-5xl xl:text-6xl leading-[1.02]">
             O protocolo VOZZ de <span className="text-primary">crescimento.</span>
@@ -386,7 +387,7 @@ function Founder() {
   return (
     <section id="sobre" className="bg-surface border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <SectionLabel num="07" label="A mente por trás da máquina" />
+        <SectionLabel num="06" label="A mente por trás da máquina" />
         <div className="mt-8 grid lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5">
             <div className="aspect-[4/5] overflow-hidden">
@@ -429,7 +430,7 @@ function FinalCTA() {
         style={{ background: "radial-gradient(circle at 80% 50%, oklch(0.58 0.23 25 / 0.25), transparent 60%)" }}
       />
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 relative">
-        <SectionLabel num="08" label="O Convite" />
+        <SectionLabel num="07" label="O Convite" />
         <div className="mt-8 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
             <h2 className="font-display font-bold uppercase text-4xl lg:text-5xl xl:text-6xl leading-[1.02]">
@@ -438,7 +439,6 @@ function FinalCTA() {
           </div>
           <div className="lg:col-span-3 text-muted-foreground leading-relaxed space-y-4">
             <p>Nós não trabalhamos com volume. Trabalhamos com impacto.</p>
-            <p>Se você quer desconto, brigar por centavos ou manter o seu marketing na mão de amadores, feche esta página.</p>
             <p className="text-foreground">Se você tem fome de dominação de mercado e sabe que qualidade exige investimento, o próximo passo é nosso.</p>
           </div>
           <div className="lg:col-span-3 flex flex-col items-stretch gap-4">
@@ -466,8 +466,8 @@ function Footer() {
   return (
     <footer className="border-t border-border/60 py-8">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-6 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-        <a href="#top" className="font-display font-bold text-lg text-foreground">
-          VO<span className="text-primary">Z</span>Z
+        <a href="#top" aria-label="VOZZ" className="flex items-center">
+          <img src={vozzLogo} alt="VOZZ" className="h-8 w-8 rounded-full object-cover" />
         </a>
         <p>© {new Date().getFullYear()} VOZZ Marketing. Todos os direitos reservados.</p>
         <div className="flex gap-8">
