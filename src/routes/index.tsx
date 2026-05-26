@@ -16,6 +16,32 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "/" },
     ],
     links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              name: "VOZZ",
+              description: "Inteligência de Mercado, Branding e Performance. A VOZZ transforma marcas em líderes de mercado através de estratégia de branding, narrativa e tráfego pago de altíssima precisão.",
+              url: "https://brand-monopoly-builder.lovable.app",
+              founder: {
+                "@type": "Person",
+                name: "Raul Lamas",
+              },
+              sameAs: [],
+            },
+            {
+              "@type": "WebSite",
+              name: "VOZZ",
+              url: "https://brand-monopoly-builder.lovable.app",
+            },
+          ],
+        }),
+      },
+    ],
   }),
 });
 
