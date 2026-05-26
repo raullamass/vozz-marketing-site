@@ -75,11 +75,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "VOZZ — Inteligência de Mercado, Branding & Performance" },
       { name: "description", content: "A VOZZ constrói monopólios mentais. Branding estratégico + tráfego pago de altíssima precisão para escalar faturamento." },
       { name: "author", content: "VOZZ" },
-      { property: "og:title", content: "VOZZ — Sua empresa não precisa de mais posts. Precisa de mais mercado." },
-      { property: "og:description", content: "Inteligência estratégica que transforma marcas em líderes de mercado." },
+      { property: "og:title", content: "VOZZ — Inteligência de Mercado, Branding & Performance" },
+      { property: "og:description", content: "A VOZZ constrói monopólios mentais. Branding estratégico + tráfego pago de altíssima precisão para escalar faturamento." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@vozz" },
+      { name: "twitter:title", content: "VOZZ — Inteligência de Mercado, Branding & Performance" },
+      { name: "twitter:description", content: "A VOZZ constrói monopólios mentais. Branding estratégico + tráfego pago de altíssima precisão para escalar faturamento." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f00c4290-3e72-4024-8d42-cd25c92eb055/id-preview-f51dd771--d893f253-8801-4818-b6c5-c40c0a12d511.lovable.app-1779762582809.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f00c4290-3e72-4024-8d42-cd25c92eb055/id-preview-f51dd771--d893f253-8801-4818-b6c5-c40c0a12d511.lovable.app-1779762582809.png" },
     ],
     links: [
       {
