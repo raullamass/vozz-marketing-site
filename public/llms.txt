@@ -1,0 +1,15 @@
+# VOZZ
+
+> Inteligência de mercado, branding estratégico e tráfego pago de altíssima precisão. Transformamos marcas em líderes de mercado — não com mais posts, mas com monopólios mentais.
+
+A VOZZ é uma empresa de inteligência estratégica que une branding, narrativa e performance para escalar faturamento de negócios ambiciosos. Não trabalhamos com volume de conteúdo. Trabalhamos com posicionamento de mercado: construir uma marca tão poderosa que o cliente não precisa comparar preço, porque não existe alternativa comparável.
+
+Nosso modelo híbrido combina estratégia de alto nível com execução operacional — da identidade visual ao funil de vendas. Atendemos empresas em crescimento que querem dominar seus mercados, não apenas participar deles.
+
+## Pages
+
+- [/](/): Página principal da VOZZ — landing page com manifesto, metodologia, cases de resultado, perfil do fundador e chamada para ação.
+
+## Optional
+
+- [/sitemap.xml](/sitemap.xml): Mapa do site para crawlers e motores de busca.
