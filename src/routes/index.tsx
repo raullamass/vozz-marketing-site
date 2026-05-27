@@ -557,17 +557,92 @@ function FinalCTA() {
 function Footer() {
   return (
     <footer className="border-t border-border/60 py-8">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-6 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-        <a href="#top" aria-label="VOZZ" className="flex items-center">
-          <img src={vozzLogo} alt="VOZZ" className="h-8 w-8 rounded-full object-cover" />
-        </a>
-        <p>© {new Date().getFullYear()} VOZZ Marketing. Todos os direitos reservados.</p>
-        <div className="flex gap-8">
-          <a href="#" className="hover:text-foreground transition-colors">Privacidade</a>
-          <a href="#" className="hover:text-foreground transition-colors">Termos</a>
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-6 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+          <a href="#top" aria-label="VOZZ" className="flex items-center">
+            <img src={vozzLogo} alt="VOZZ Marketing" className="h-10 w-auto object-contain" />
+          </a>
+          <p>© {new Date().getFullYear()} VOZZ Marketing. Todos os direitos reservados.</p>
+          <div className="flex gap-8">
+            <a href="#" className="hover:text-foreground transition-colors">Privacidade</a>
+            <a href="#" className="hover:text-foreground transition-colors">Termos</a>
+          </div>
+        </div>
+        <div className="pt-4 border-t border-border/40 flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-[0.25em] text-muted-foreground/80">
+          <p>Branding Estratégico • Tráfego Pago • Google Ads • Meta Ads • Performance • Inteligência Artificial • Posicionamento</p>
+          <p>Belo Horizonte — MG</p>
         </div>
       </div>
     </footer>
+  );
+}
+
+/* ---------- Cinematic interstitial poster ---------- */
+
+function Interstitial({ children }: { children: React.ReactNode }) {
+  return (
+    <section className="relative bg-background py-28 lg:py-36 overflow-hidden">
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+      <div
+        className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-32 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(50% 100% at 50% 50%, oklch(0.58 0.23 25 / 0.18), transparent 70%)",
+          animation: "vozz-glow-pulse 6s ease-in-out infinite",
+        }}
+      />
+      <svg aria-hidden="true" className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-16 opacity-[0.12] pointer-events-none" viewBox="0 0 800 80" preserveAspectRatio="none">
+        <path d="M0 40 Q200 20 400 40 T800 40" stroke="oklch(0.58 0.23 25)" strokeWidth="1" fill="none" style={{ animation: "vozz-wave 7s ease-in-out infinite" }} />
+      </svg>
+      <div className="relative max-w-[1100px] mx-auto px-6 lg:px-10 text-center">
+        <p className="font-display font-semibold uppercase text-3xl sm:text-4xl lg:text-5xl xl:text-6xl leading-[1.1] tracking-tight">
+          {children}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Floating micro CTA ---------- */
+
+function FloatingCTA() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const targets = document.querySelectorAll("[data-hide-cta]");
+    if (!targets.length) return;
+    let hiddenCount = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) hiddenCount++;
+          else hiddenCount = Math.max(0, hiddenCount - 1);
+        });
+        setVisible(hiddenCount === 0);
+      },
+      { threshold: 0.15 },
+    );
+    targets.forEach((t) => observer.observe(t));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <a
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Assumir o controle"
+      className={`group fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 px-4 py-2.5 text-[11px] uppercase tracking-[0.22em] text-foreground/90 backdrop-blur-xl bg-background/55 border border-primary/25 transition-all duration-500 ease-out hover:border-primary/70 hover:text-foreground hover:bg-background/70 ${
+        visible ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-3 pointer-events-none"
+      }`}
+      style={{
+        boxShadow:
+          "0 0 0 1px oklch(0.58 0.23 25 / 0.05), 0 10px 40px -20px oklch(0.58 0.23 25 / 0.35), inset 0 0 18px -8px oklch(0.58 0.23 25 / 0.18)",
+      }}
+    >
+      <span className="font-medium">Assumir o controle</span>
+      <ArrowRight className="h-3 w-3 transition-transform duration-500 ease-out group-hover:translate-x-[2px]" />
+    </a>
   );
 }
 
@@ -579,13 +654,22 @@ function Index() {
         <Hero />
         <Manifesto />
         <Problem />
+        <Interstitial>
+          Marcas fortes não perseguem clientes.<br />
+          <span className="text-primary">Elas atraem mercado.</span>
+        </Interstitial>
         <Solution />
         <Cases />
         <Method />
+        <Interstitial>
+          O mercado já está sendo ocupado.<br />
+          A pergunta é: <span className="text-primary">por quem?</span>
+        </Interstitial>
         <Founder />
         <FinalCTA />
       </main>
       <Footer />
+      <FloatingCTA />
     </div>
   );
 }
