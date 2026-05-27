@@ -93,22 +93,31 @@ function FrequencyLine() {
 /* ---------- Header ---------- */
 
 function Header() {
-  const nav = ["Serviços", "Cases", "Sobre", "Método", "Insights"];
+  const nav = [
+    { label: "Sobre", href: "#manifesto" },
+    { label: "Mercado", href: "#mercado" },
+    { label: "Serviços", href: "#servicos" },
+    { label: "Cases", href: "#cases" },
+    { label: "Método", href: "#metodo" },
+    { label: "Estratégia", href: "#estrategia" },
+  ];
   return (
     <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/70 border-b border-border/60">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 h-24 flex items-center justify-between">
         <a href="#top" aria-label="VOZZ" className="flex items-center">
-          <img src={vozzLogo} alt="VOZZ" className="h-10 w-10 rounded-full object-cover" />
+          <img src={vozzLogo} alt="VOZZ Marketing" className="h-14 lg:h-16 w-auto object-contain" />
         </a>
-        <nav className="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.25em] text-muted-foreground">
+        <nav className="hidden md:flex items-center gap-8 lg:gap-10 text-xs uppercase tracking-[0.25em] text-muted-foreground">
           {nav.map((n) => (
-            <a key={n} href={`#${n.toLowerCase()}`} className="hover:text-foreground transition-colors">
-              {n}
+            <a key={n.label} href={n.href} className="hover:text-foreground transition-colors">
+              {n.label}
             </a>
           ))}
         </nav>
         <a
-          href="#cta"
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] border border-primary text-foreground px-5 py-3 hover:bg-primary transition-colors"
         >
           Assumir o controle <ArrowRight className="h-3.5 w-3.5" />
