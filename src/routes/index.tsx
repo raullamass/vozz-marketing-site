@@ -131,22 +131,60 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="relative pt-24 pb-16 lg:pt-32 lg:pb-20">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+    <section id="top" data-hide-cta className="relative pt-28 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
+      {/* Subtle frequency / signal background */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+        <div
+          className="absolute inset-0 opacity-40"
+          style={{
+            background:
+              "radial-gradient(60% 50% at 75% 40%, oklch(0.58 0.23 25 / 0.18), transparent 70%), radial-gradient(40% 40% at 15% 70%, oklch(0.58 0.23 25 / 0.10), transparent 70%)",
+          }}
+        />
+        <svg
+          className="absolute right-0 top-1/2 -translate-y-1/2 h-[120%] w-[70%] opacity-[0.18]"
+          viewBox="0 0 800 600"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <linearGradient id="heroSig" x1="0" x2="1">
+              <stop offset="0%" stopColor="oklch(0.58 0.23 25)" stopOpacity="0" />
+              <stop offset="50%" stopColor="oklch(0.58 0.23 25)" stopOpacity="1" />
+              <stop offset="100%" stopColor="oklch(0.58 0.23 25)" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {[0, 40, 80, 120, 160, 200, 240].map((y, i) => (
+            <path
+              key={y}
+              d={`M0 ${300 + y - 120} Q200 ${260 + y - 120} 400 ${300 + y - 120} T800 ${300 + y - 120}`}
+              stroke="url(#heroSig)"
+              strokeWidth="1"
+              fill="none"
+              style={{ animation: `vozz-wave ${6 + i * 0.4}s ease-in-out infinite`, opacity: 0.6 - i * 0.06 }}
+            />
+          ))}
+        </svg>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
+      </div>
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 relative">
         <div className="relative z-10 max-w-4xl">
-          <h1 className="font-display font-bold uppercase leading-[0.95] tracking-tight text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+          <h1 className="vozz-fade-in font-display font-bold uppercase leading-[0.95] tracking-tight text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
             Sua empresa<br />
             não precisa de<br />
             mais posts.<br />
             <span className="text-primary">Precisa de<br />mais mercado.</span>
           </h1>
-          <p className="mt-6 max-w-md text-base text-muted-foreground leading-relaxed">
-            O mercado só escuta quem sabe ocupar espaço. Transformamos a sua marca na única VOZZ dentro da mente do seu cliente e escalamos o{" "}
+          <p className="mt-6 max-w-2xl text-base text-muted-foreground leading-relaxed">
+            O mercado só escuta quem sabe ocupar espaço. Unimos <span className="text-foreground">Branding</span>,{" "}
+            <span className="text-foreground">Tráfego Pago</span> e <span className="text-foreground">Performance Estratégica</span>{" "}
+            (Google Ads e Meta Ads) para transformar a sua marca na única VOZZ dentro da mente do seu cliente e escalamos o{" "}
             <span className="text-foreground underline underline-offset-4 decoration-primary">seu faturamento.</span>
           </p>
 
           <a
-            href="#cta"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group mt-8 inline-flex items-center justify-between gap-6 bg-primary hover:bg-primary-hover transition-colors px-8 py-5 text-sm uppercase tracking-[0.2em] font-semibold text-primary-foreground min-w-[360px]"
             style={{ boxShadow: "var(--shadow-red)" }}
           >
