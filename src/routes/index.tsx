@@ -215,7 +215,7 @@ function Hero() {
 
 function Manifesto() {
   return (
-    <section className="border-t border-border/60 py-16 lg:py-24">
+    <section id="manifesto" className="border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="01" label="O Manifesto" />
         <div className="mt-8 grid lg:grid-cols-12 gap-12">
