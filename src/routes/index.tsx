@@ -1,9 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, Crosshair, Brain, Target, Compass, RefreshCw, Zap, TrendingUp } from "lucide-react";
 import founderStrategist from "@/assets/founder-strategist.jpg";
 import caseOrofacial from "@/assets/case-orofacial.jpg";
 import caseVeicular from "@/assets/case-veicular.jpg";
-import vozzLogo from "@/assets/vozz-logo.jpeg";
+import vozzLogo from "@/assets/vozz-logo-new.png";
+
+const WHATSAPP_URL =
+  "https://api.whatsapp.com/send/?phone=5531975657468&text=Ol%C3%A1%2C+quero+assumir+o+controle+do+meu+mercado+e+entender+como+a+VOZZ+pode+escalar+minha+empresa.&type=phone_number&app_absent=0";
 
 export const Route = createFileRoute("/")({
   component: Index,
