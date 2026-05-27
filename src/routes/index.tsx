@@ -299,7 +299,7 @@ function Problem() {
 
 function Solution() {
   return (
-    <section className="border-t border-border/60 py-16 lg:py-24">
+    <section id="servicos" className="border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="03" label="O que a VOZZ faz" />
         <div className="mt-8 grid lg:grid-cols-12 gap-12 items-start">
@@ -314,7 +314,7 @@ function Solution() {
           </div>
 
           <div className="lg:col-span-7 grid md:grid-cols-[1fr_auto_1fr] items-stretch gap-px bg-border relative">
-            <div className="bg-surface-2 p-8 lg:p-10 space-y-5">
+            <div className="vozz-hover-lift bg-surface-2 p-8 lg:p-10 space-y-5 border border-transparent">
               <Compass className="h-7 w-7 text-primary stroke-[1.25]" />
               <h3 className="font-display uppercase text-base font-semibold tracking-wide">
                 Arquitetura de Posicionamento <span className="text-muted-foreground">(O "Porquê")</span>
@@ -325,20 +325,29 @@ function Solution() {
               <p className="text-sm text-foreground/90 leading-relaxed">
                 O objetivo? Fazer o seu cliente querer pertencer à sua marca, anulando a objeção de preço.
               </p>
+              <p className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground pt-2 border-t border-border/60">
+                Branding Estratégico • Copywriting • Percepção de Valor
+              </p>
             </div>
             <div className="hidden md:flex items-center justify-center bg-surface-2 px-4">
               <span className="text-primary text-3xl font-display font-light">+</span>
             </div>
-            <div className="bg-surface-2 p-8 lg:p-10 space-y-5">
+            <div className="vozz-hover-lift bg-surface-2 p-8 lg:p-10 space-y-5 border border-transparent">
               <Zap className="h-7 w-7 text-primary stroke-[1.25]" />
               <h3 className="font-display uppercase text-base font-semibold tracking-wide">
                 Engenharia de Performance <span className="text-muted-foreground">(O "Como")</span>
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Com a marca blindada, injetamos Tráfego Pago de altíssima precisão. Sem achismos. Baseado em dados, aversão à perda e ganância.
+                Com a marca blindada, escalamos empresas através de Tráfego Pago, Google Ads, Meta Ads e inteligência de performance. Sem achismos. Baseado em dados, aversão à perda e ganância.
               </p>
               <p className="text-sm text-foreground/90 leading-relaxed">
                 Escalamos a sua mensagem para dominar a sua região e sugar a demanda do seu concorrente.
+              </p>
+              <p className="text-sm text-primary font-medium leading-relaxed">
+                Quem domina atenção controla a demanda.
+              </p>
+              <p className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground pt-2 border-t border-border/60">
+                Google Ads • Meta Ads • Tráfego Pago • Escala
               </p>
             </div>
           </div>
