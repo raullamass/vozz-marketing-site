@@ -254,22 +254,25 @@ function Problem() {
       n: "1.",
       title: "A Síndrome do Panfleto Digital",
       text: "Sua marca se comunica igual a todos os seus concorrentes. O seu cliente não vê diferença entre você e o cara da esquina. Quando não há diferenciação de valor, a única métrica de escolha do cliente é o preço mais barato.",
+      tagline: "Empresas sem posicionamento viram commodities.",
     },
     {
       icon: Target,
       n: "2.",
       title: "Generais vs. Gandulas",
       text: "Você está entregando o orçamento de guerra da sua empresa (Tráfego Pago) na mão de \"apertadores de botão\" sem visão de negócios. Tática sem estratégia é apenas o barulho antes da derrota.",
+      tagline: "Quando o mercado não percebe valor, ele compara preço.",
     },
     {
       icon: Brain,
       n: "3.",
       title: 'O Mito do "Conteudismo"',
       text: "Você posta \"5 dicas\" que ninguém liga, para pessoas que não compram. O foco está no ego de ter curtidas, não na engenharia psicológica de fazer o cartão de crédito sair da carteira.",
+      tagline: "Atenção sem intenção de compra é apenas entretenimento.",
     },
   ];
   return (
-    <section id="serviços" className="bg-surface border-t border-border/60 py-16 lg:py-24">
+    <section id="mercado" className="bg-surface border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="02" label="O Problema do Mercado" />
         <h2 className="mt-8 font-display font-bold uppercase text-3xl lg:text-5xl leading-[1.05] max-w-4xl">
@@ -277,12 +280,13 @@ function Problem() {
         </h2>
         <div className="mt-12 grid md:grid-cols-3 gap-px bg-border">
           {cards.map((c) => (
-            <div key={c.n} className="bg-surface-2 p-8 lg:p-10 flex flex-col gap-6">
+            <div key={c.n} className="vozz-hover-lift bg-surface-2 p-8 lg:p-10 flex flex-col gap-6 border border-transparent">
               <c.icon className="h-7 w-7 text-primary stroke-[1.25]" />
               <h3 className="font-display font-semibold uppercase text-lg lg:text-xl leading-tight">
                 <span className="text-primary mr-2">{c.n}</span>{c.title}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{c.text}</p>
+              <p className="text-sm text-primary font-medium leading-relaxed mt-auto">{c.tagline}</p>
             </div>
           ))}
         </div>
