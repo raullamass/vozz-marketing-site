@@ -438,11 +438,11 @@ function Method() {
   const steps = [
     { n: "01", icon: Crosshair, title: "Escavação Visceral", text: "Reunião estratégica para extrair a verdade inegociável da sua empresa. O que você defende? O que você repudia?" },
     { n: "02", icon: RefreshCw, title: "Repaginação de Valor", text: "Ajuste de Copywriting e alinhamento de percepção de marca. Paramos de vender características e passamos a vender transformação e status." },
-    { n: "03", icon: Target, title: "Ataque de Tráfego", text: "Lançamento das campanhas (Meta, Google, TikTok Ads). Controle de narrativa focado no público qualificado." },
+    { n: "03", icon: Target, title: "Ataque de Tráfego", text: "Lançamento estratégico de campanhas em Meta Ads, Google Ads e plataformas de mídia orientadas por dados e Inteligência Artificial. Controle de narrativa focado no público qualificado." },
     { n: "04", icon: TrendingUp, title: "Escala e Dominação", text: "Otimização implacável baseada em CAC (Custo de Aquisição) e LTV. Cortamos o que sangra o caixa e injetamos orçamento no que traz lucro." },
   ];
   return (
-    <section id="método" className="border-t border-border/60 py-16 lg:py-24">
+    <section id="metodo" className="border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="05" label="O Método" />
         <div className="mt-8 grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-20 items-start">
