@@ -475,7 +475,7 @@ function Method() {
 
 function Founder() {
   return (
-    <section id="sobre" className="bg-surface border-t border-border/60 py-16 lg:py-24">
+    <section id="estrategia" className="bg-surface border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="06" label="A mente por trás da máquina" />
         <div className="mt-8 grid lg:grid-cols-12 gap-12 items-start">
@@ -514,7 +514,7 @@ function Founder() {
 
 function FinalCTA() {
   return (
-    <section id="cta" className="relative border-t border-border/60 py-20 lg:py-28 overflow-hidden">
+    <section id="cta" data-hide-cta className="relative border-t border-border/60 py-20 lg:py-28 overflow-hidden">
       <div
         className="absolute inset-0 opacity-30 pointer-events-none"
         style={{ background: "radial-gradient(circle at 80% 50%, oklch(0.58 0.23 25 / 0.25), transparent 60%)" }}
@@ -533,7 +533,9 @@ function FinalCTA() {
           </div>
           <div className="lg:col-span-3 flex flex-col items-stretch gap-4">
             <a
-              href="#"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group bg-primary hover:bg-primary-hover transition-colors px-8 py-7 text-sm uppercase tracking-[0.2em] font-semibold text-primary-foreground flex items-center justify-between gap-6"
               style={{ boxShadow: "var(--shadow-red)" }}
             >
