@@ -1,9 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, Crosshair, Brain, Target, Compass, RefreshCw, Zap, TrendingUp } from "lucide-react";
 import founderStrategist from "@/assets/founder-strategist.jpg";
 import caseOrofacial from "@/assets/case-orofacial.jpg";
 import caseVeicular from "@/assets/case-veicular.jpg";
-import vozzLogo from "@/assets/vozz-logo.jpeg";
+import vozzLogo from "@/assets/vozz-logo-new.png";
+
+const WHATSAPP_URL =
+  "https://api.whatsapp.com/send/?phone=5531975657468&text=Ol%C3%A1%2C+quero+assumir+o+controle+do+meu+mercado+e+entender+como+a+VOZZ+pode+escalar+minha+empresa.&type=phone_number&app_absent=0";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -89,22 +93,31 @@ function FrequencyLine() {
 /* ---------- Header ---------- */
 
 function Header() {
-  const nav = ["Serviços", "Cases", "Sobre", "Método", "Insights"];
+  const nav = [
+    { label: "Sobre", href: "#manifesto" },
+    { label: "Mercado", href: "#mercado" },
+    { label: "Serviços", href: "#servicos" },
+    { label: "Cases", href: "#cases" },
+    { label: "Método", href: "#metodo" },
+    { label: "Estratégia", href: "#estrategia" },
+  ];
   return (
     <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/70 border-b border-border/60">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 h-24 flex items-center justify-between">
         <a href="#top" aria-label="VOZZ" className="flex items-center">
-          <img src={vozzLogo} alt="VOZZ" className="h-10 w-10 rounded-full object-cover" />
+          <img src={vozzLogo} alt="VOZZ Marketing" className="h-14 lg:h-16 w-auto object-contain" />
         </a>
-        <nav className="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.25em] text-muted-foreground">
+        <nav className="hidden md:flex items-center gap-8 lg:gap-10 text-xs uppercase tracking-[0.25em] text-muted-foreground">
           {nav.map((n) => (
-            <a key={n} href={`#${n.toLowerCase()}`} className="hover:text-foreground transition-colors">
-              {n}
+            <a key={n.label} href={n.href} className="hover:text-foreground transition-colors">
+              {n.label}
             </a>
           ))}
         </nav>
         <a
-          href="#cta"
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] border border-primary text-foreground px-5 py-3 hover:bg-primary transition-colors"
         >
           Assumir o controle <ArrowRight className="h-3.5 w-3.5" />
@@ -118,22 +131,60 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="relative pt-24 pb-16 lg:pt-32 lg:pb-20">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+    <section id="top" data-hide-cta className="relative pt-28 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
+      {/* Subtle frequency / signal background */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+        <div
+          className="absolute inset-0 opacity-40"
+          style={{
+            background:
+              "radial-gradient(60% 50% at 75% 40%, oklch(0.58 0.23 25 / 0.18), transparent 70%), radial-gradient(40% 40% at 15% 70%, oklch(0.58 0.23 25 / 0.10), transparent 70%)",
+          }}
+        />
+        <svg
+          className="absolute right-0 top-1/2 -translate-y-1/2 h-[120%] w-[70%] opacity-[0.18]"
+          viewBox="0 0 800 600"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <linearGradient id="heroSig" x1="0" x2="1">
+              <stop offset="0%" stopColor="oklch(0.58 0.23 25)" stopOpacity="0" />
+              <stop offset="50%" stopColor="oklch(0.58 0.23 25)" stopOpacity="1" />
+              <stop offset="100%" stopColor="oklch(0.58 0.23 25)" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {[0, 40, 80, 120, 160, 200, 240].map((y, i) => (
+            <path
+              key={y}
+              d={`M0 ${300 + y - 120} Q200 ${260 + y - 120} 400 ${300 + y - 120} T800 ${300 + y - 120}`}
+              stroke="url(#heroSig)"
+              strokeWidth="1"
+              fill="none"
+              style={{ animation: `vozz-wave ${6 + i * 0.4}s ease-in-out infinite`, opacity: 0.6 - i * 0.06 }}
+            />
+          ))}
+        </svg>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
+      </div>
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 relative">
         <div className="relative z-10 max-w-4xl">
-          <h1 className="font-display font-bold uppercase leading-[0.95] tracking-tight text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+          <h1 className="vozz-fade-in font-display font-bold uppercase leading-[0.95] tracking-tight text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
             Sua empresa<br />
             não precisa de<br />
             mais posts.<br />
             <span className="text-primary">Precisa de<br />mais mercado.</span>
           </h1>
-          <p className="mt-6 max-w-md text-base text-muted-foreground leading-relaxed">
-            O mercado só escuta quem sabe ocupar espaço. Transformamos a sua marca na única VOZZ dentro da mente do seu cliente e escalamos o{" "}
+          <p className="mt-6 max-w-2xl text-base text-muted-foreground leading-relaxed">
+            O mercado só escuta quem sabe ocupar espaço. Unimos <span className="text-foreground">Branding</span>,{" "}
+            <span className="text-foreground">Tráfego Pago</span> e <span className="text-foreground">Performance Estratégica</span>{" "}
+            (Google Ads e Meta Ads) para transformar a sua marca na única VOZZ dentro da mente do seu cliente e escalamos o{" "}
             <span className="text-foreground underline underline-offset-4 decoration-primary">seu faturamento.</span>
           </p>
 
           <a
-            href="#cta"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group mt-8 inline-flex items-center justify-between gap-6 bg-primary hover:bg-primary-hover transition-colors px-8 py-5 text-sm uppercase tracking-[0.2em] font-semibold text-primary-foreground min-w-[360px]"
             style={{ boxShadow: "var(--shadow-red)" }}
           >
@@ -164,7 +215,7 @@ function Hero() {
 
 function Manifesto() {
   return (
-    <section className="border-t border-border/60 py-16 lg:py-24">
+    <section id="manifesto" className="border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="01" label="O Manifesto" />
         <div className="mt-8 grid lg:grid-cols-12 gap-12">
@@ -203,22 +254,25 @@ function Problem() {
       n: "1.",
       title: "A Síndrome do Panfleto Digital",
       text: "Sua marca se comunica igual a todos os seus concorrentes. O seu cliente não vê diferença entre você e o cara da esquina. Quando não há diferenciação de valor, a única métrica de escolha do cliente é o preço mais barato.",
+      tagline: "Empresas sem posicionamento viram commodities.",
     },
     {
       icon: Target,
       n: "2.",
       title: "Generais vs. Gandulas",
       text: "Você está entregando o orçamento de guerra da sua empresa (Tráfego Pago) na mão de \"apertadores de botão\" sem visão de negócios. Tática sem estratégia é apenas o barulho antes da derrota.",
+      tagline: "Quando o mercado não percebe valor, ele compara preço.",
     },
     {
       icon: Brain,
       n: "3.",
       title: 'O Mito do "Conteudismo"',
       text: "Você posta \"5 dicas\" que ninguém liga, para pessoas que não compram. O foco está no ego de ter curtidas, não na engenharia psicológica de fazer o cartão de crédito sair da carteira.",
+      tagline: "Atenção sem intenção de compra é apenas entretenimento.",
     },
   ];
   return (
-    <section id="serviços" className="bg-surface border-t border-border/60 py-16 lg:py-24">
+    <section id="mercado" className="bg-surface border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="02" label="O Problema do Mercado" />
         <h2 className="mt-8 font-display font-bold uppercase text-3xl lg:text-5xl leading-[1.05] max-w-4xl">
@@ -226,12 +280,13 @@ function Problem() {
         </h2>
         <div className="mt-12 grid md:grid-cols-3 gap-px bg-border">
           {cards.map((c) => (
-            <div key={c.n} className="bg-surface-2 p-8 lg:p-10 flex flex-col gap-6">
+            <div key={c.n} className="vozz-hover-lift bg-surface-2 p-8 lg:p-10 flex flex-col gap-6 border border-transparent">
               <c.icon className="h-7 w-7 text-primary stroke-[1.25]" />
               <h3 className="font-display font-semibold uppercase text-lg lg:text-xl leading-tight">
                 <span className="text-primary mr-2">{c.n}</span>{c.title}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{c.text}</p>
+              <p className="text-sm text-primary font-medium leading-relaxed mt-auto">{c.tagline}</p>
             </div>
           ))}
         </div>
@@ -244,7 +299,7 @@ function Problem() {
 
 function Solution() {
   return (
-    <section className="border-t border-border/60 py-16 lg:py-24">
+    <section id="servicos" className="border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="03" label="O que a VOZZ faz" />
         <div className="mt-8 grid lg:grid-cols-12 gap-12 items-start">
@@ -259,7 +314,7 @@ function Solution() {
           </div>
 
           <div className="lg:col-span-7 grid md:grid-cols-[1fr_auto_1fr] items-stretch gap-px bg-border relative">
-            <div className="bg-surface-2 p-8 lg:p-10 space-y-5">
+            <div className="vozz-hover-lift bg-surface-2 p-8 lg:p-10 space-y-5 border border-transparent">
               <Compass className="h-7 w-7 text-primary stroke-[1.25]" />
               <h3 className="font-display uppercase text-base font-semibold tracking-wide">
                 Arquitetura de Posicionamento <span className="text-muted-foreground">(O "Porquê")</span>
@@ -270,20 +325,29 @@ function Solution() {
               <p className="text-sm text-foreground/90 leading-relaxed">
                 O objetivo? Fazer o seu cliente querer pertencer à sua marca, anulando a objeção de preço.
               </p>
+              <p className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground pt-2 border-t border-border/60">
+                Branding Estratégico • Copywriting • Percepção de Valor
+              </p>
             </div>
             <div className="hidden md:flex items-center justify-center bg-surface-2 px-4">
               <span className="text-primary text-3xl font-display font-light">+</span>
             </div>
-            <div className="bg-surface-2 p-8 lg:p-10 space-y-5">
+            <div className="vozz-hover-lift bg-surface-2 p-8 lg:p-10 space-y-5 border border-transparent">
               <Zap className="h-7 w-7 text-primary stroke-[1.25]" />
               <h3 className="font-display uppercase text-base font-semibold tracking-wide">
                 Engenharia de Performance <span className="text-muted-foreground">(O "Como")</span>
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Com a marca blindada, injetamos Tráfego Pago de altíssima precisão. Sem achismos. Baseado em dados, aversão à perda e ganância.
+                Com a marca blindada, escalamos empresas através de Tráfego Pago, Google Ads, Meta Ads e inteligência de performance. Sem achismos. Baseado em dados, aversão à perda e ganância.
               </p>
               <p className="text-sm text-foreground/90 leading-relaxed">
                 Escalamos a sua mensagem para dominar a sua região e sugar a demanda do seu concorrente.
+              </p>
+              <p className="text-sm text-primary font-medium leading-relaxed">
+                Quem domina atenção controla a demanda.
+              </p>
+              <p className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground pt-2 border-t border-border/60">
+                Google Ads • Meta Ads • Tráfego Pago • Escala
               </p>
             </div>
           </div>
@@ -374,11 +438,11 @@ function Method() {
   const steps = [
     { n: "01", icon: Crosshair, title: "Escavação Visceral", text: "Reunião estratégica para extrair a verdade inegociável da sua empresa. O que você defende? O que você repudia?" },
     { n: "02", icon: RefreshCw, title: "Repaginação de Valor", text: "Ajuste de Copywriting e alinhamento de percepção de marca. Paramos de vender características e passamos a vender transformação e status." },
-    { n: "03", icon: Target, title: "Ataque de Tráfego", text: "Lançamento das campanhas (Meta, Google, TikTok Ads). Controle de narrativa focado no público qualificado." },
+    { n: "03", icon: Target, title: "Ataque de Tráfego", text: "Lançamento estratégico de campanhas em Meta Ads, Google Ads e plataformas de mídia orientadas por dados e Inteligência Artificial. Controle de narrativa focado no público qualificado." },
     { n: "04", icon: TrendingUp, title: "Escala e Dominação", text: "Otimização implacável baseada em CAC (Custo de Aquisição) e LTV. Cortamos o que sangra o caixa e injetamos orçamento no que traz lucro." },
   ];
   return (
-    <section id="método" className="border-t border-border/60 py-16 lg:py-24">
+    <section id="metodo" className="border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="05" label="O Método" />
         <div className="mt-8 grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-20 items-start">
@@ -411,7 +475,7 @@ function Method() {
 
 function Founder() {
   return (
-    <section id="sobre" className="bg-surface border-t border-border/60 py-16 lg:py-24">
+    <section id="estrategia" className="bg-surface border-t border-border/60 py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionLabel num="06" label="A mente por trás da máquina" />
         <div className="mt-8 grid lg:grid-cols-12 gap-12 items-start">
@@ -450,7 +514,7 @@ function Founder() {
 
 function FinalCTA() {
   return (
-    <section id="cta" className="relative border-t border-border/60 py-20 lg:py-28 overflow-hidden">
+    <section id="cta" data-hide-cta className="relative border-t border-border/60 py-20 lg:py-28 overflow-hidden">
       <div
         className="absolute inset-0 opacity-30 pointer-events-none"
         style={{ background: "radial-gradient(circle at 80% 50%, oklch(0.58 0.23 25 / 0.25), transparent 60%)" }}
@@ -469,7 +533,9 @@ function FinalCTA() {
           </div>
           <div className="lg:col-span-3 flex flex-col items-stretch gap-4">
             <a
-              href="#"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group bg-primary hover:bg-primary-hover transition-colors px-8 py-7 text-sm uppercase tracking-[0.2em] font-semibold text-primary-foreground flex items-center justify-between gap-6"
               style={{ boxShadow: "var(--shadow-red)" }}
             >
@@ -491,17 +557,92 @@ function FinalCTA() {
 function Footer() {
   return (
     <footer className="border-t border-border/60 py-8">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-6 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-        <a href="#top" aria-label="VOZZ" className="flex items-center">
-          <img src={vozzLogo} alt="VOZZ" className="h-8 w-8 rounded-full object-cover" />
-        </a>
-        <p>© {new Date().getFullYear()} VOZZ Marketing. Todos os direitos reservados.</p>
-        <div className="flex gap-8">
-          <a href="#" className="hover:text-foreground transition-colors">Privacidade</a>
-          <a href="#" className="hover:text-foreground transition-colors">Termos</a>
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-6 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+          <a href="#top" aria-label="VOZZ" className="flex items-center">
+            <img src={vozzLogo} alt="VOZZ Marketing" className="h-10 w-auto object-contain" />
+          </a>
+          <p>© {new Date().getFullYear()} VOZZ Marketing. Todos os direitos reservados.</p>
+          <div className="flex gap-8">
+            <a href="#" className="hover:text-foreground transition-colors">Privacidade</a>
+            <a href="#" className="hover:text-foreground transition-colors">Termos</a>
+          </div>
+        </div>
+        <div className="pt-4 border-t border-border/40 flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-[0.25em] text-muted-foreground/80">
+          <p>Branding Estratégico • Tráfego Pago • Google Ads • Meta Ads • Performance • Inteligência Artificial • Posicionamento</p>
+          <p>Belo Horizonte — MG</p>
         </div>
       </div>
     </footer>
+  );
+}
+
+/* ---------- Cinematic interstitial poster ---------- */
+
+function Interstitial({ children }: { children: React.ReactNode }) {
+  return (
+    <section className="relative bg-background py-28 lg:py-36 overflow-hidden">
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+      <div
+        className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-32 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(50% 100% at 50% 50%, oklch(0.58 0.23 25 / 0.18), transparent 70%)",
+          animation: "vozz-glow-pulse 6s ease-in-out infinite",
+        }}
+      />
+      <svg aria-hidden="true" className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-16 opacity-[0.12] pointer-events-none" viewBox="0 0 800 80" preserveAspectRatio="none">
+        <path d="M0 40 Q200 20 400 40 T800 40" stroke="oklch(0.58 0.23 25)" strokeWidth="1" fill="none" style={{ animation: "vozz-wave 7s ease-in-out infinite" }} />
+      </svg>
+      <div className="relative max-w-[1100px] mx-auto px-6 lg:px-10 text-center">
+        <p className="font-display font-semibold uppercase text-3xl sm:text-4xl lg:text-5xl xl:text-6xl leading-[1.1] tracking-tight">
+          {children}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Floating micro CTA ---------- */
+
+function FloatingCTA() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const targets = document.querySelectorAll("[data-hide-cta]");
+    if (!targets.length) return;
+    let hiddenCount = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) hiddenCount++;
+          else hiddenCount = Math.max(0, hiddenCount - 1);
+        });
+        setVisible(hiddenCount === 0);
+      },
+      { threshold: 0.15 },
+    );
+    targets.forEach((t) => observer.observe(t));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <a
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Assumir o controle"
+      className={`group fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 px-4 py-2.5 text-[11px] uppercase tracking-[0.22em] text-foreground/90 backdrop-blur-xl bg-background/55 border border-primary/25 transition-all duration-500 ease-out hover:border-primary/70 hover:text-foreground hover:bg-background/70 ${
+        visible ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-3 pointer-events-none"
+      }`}
+      style={{
+        boxShadow:
+          "0 0 0 1px oklch(0.58 0.23 25 / 0.05), 0 10px 40px -20px oklch(0.58 0.23 25 / 0.35), inset 0 0 18px -8px oklch(0.58 0.23 25 / 0.18)",
+      }}
+    >
+      <span className="font-medium">Assumir o controle</span>
+      <ArrowRight className="h-3 w-3 transition-transform duration-500 ease-out group-hover:translate-x-[2px]" />
+    </a>
   );
 }
 
@@ -513,13 +654,22 @@ function Index() {
         <Hero />
         <Manifesto />
         <Problem />
+        <Interstitial>
+          Marcas fortes não perseguem clientes.<br />
+          <span className="text-primary">Elas atraem mercado.</span>
+        </Interstitial>
         <Solution />
         <Cases />
         <Method />
+        <Interstitial>
+          O mercado já está sendo ocupado.<br />
+          A pergunta é: <span className="text-primary">por quem?</span>
+        </Interstitial>
         <Founder />
         <FinalCTA />
       </main>
       <Footer />
+      <FloatingCTA />
     </div>
   );
 }
