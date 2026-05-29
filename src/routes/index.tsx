@@ -105,7 +105,7 @@ function Header() {
     <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/70 border-b border-border/60">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 h-24 flex items-center justify-between">
         <a href="#top" aria-label="VOZZ" className="flex items-center">
-          <img src={vozzLogo} alt="VOZZ Marketing" className="h-14 lg:h-16 w-auto object-scale-down" />
+          <img src={vozzLogo} alt="VOZZ Marketing" className="h-8 w-auto object-scale-down" />
         </a>
         <nav className="hidden md:flex items-center gap-8 lg:gap-10 text-xs uppercase tracking-[0.25em] text-muted-foreground">
           {nav.map((n) => (
