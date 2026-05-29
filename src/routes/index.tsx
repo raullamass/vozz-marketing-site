@@ -560,7 +560,7 @@ function Footer() {
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-6 text-xs uppercase tracking-[0.2em] text-muted-foreground">
           <a href="#top" aria-label="VOZZ" className="flex items-center">
-            <img src={vozzLogo} alt="VOZZ Marketing" className="h-10 w-auto object-contain" />
+            <img src={vozzLogo} alt="VOZZ Marketing" className="h-6 w-auto object-contain" />
           </a>
           <p>© {new Date().getFullYear()} VOZZ Marketing. Todos os direitos reservados.</p>
           <div className="flex gap-8">
