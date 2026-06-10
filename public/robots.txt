@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://brand-monopoly-builder.lovable.app/sitemap.xml
+Sitemap: https://vozz-marketing-site.lovable.app/sitemap.xml

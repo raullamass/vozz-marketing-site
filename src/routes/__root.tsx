@@ -72,6 +72,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "7FSeUDfl-m5KVPCrdTdzxeOTUhsGjHqC90AKLnfD-pI" },
       { title: "VOZZ Marketing | Branding, Tráfego Pago, Google Ads e Performance Estratégica" },
       { name: "description", content: "A VOZZ transforma empresas em líderes de mercado através de Branding, Tráfego Pago, Google Ads, Meta Ads e estratégias de crescimento orientadas por performance." },
       { name: "author", content: "VOZZ" },
