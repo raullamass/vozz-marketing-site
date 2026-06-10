@@ -105,7 +105,7 @@ function Header() {
     <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/70 border-b border-border/60">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 h-24 flex items-center justify-between">
         <a href="#top" aria-label="VOZZ" className="flex items-center">
-          <img src={vozzLogo} alt="VOZZ Marketing" className="h-6 md:h-8 w-auto object-scale-down" />
+          <img src={vozzLogo} alt="Logotipo VOZZ Marketing" className="h-6 md:h-8 w-auto object-scale-down" />
         </a>
         <nav className="hidden md:flex items-center gap-8 lg:gap-10 text-xs uppercase tracking-[0.25em] text-muted-foreground">
           {nav.map((n) => (
@@ -560,7 +560,7 @@ function Footer() {
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-6 text-xs uppercase tracking-[0.2em] text-muted-foreground">
           <a href="#top" aria-label="VOZZ" className="flex items-center">
-            <img src={vozzLogo} alt="VOZZ Marketing" className="h-5 md:h-6 w-auto object-contain" />
+            <img src={vozzLogo} alt="Logotipo VOZZ Marketing" className="h-5 md:h-6 w-auto object-contain" />
           </a>
           <p>© {new Date().getFullYear()} VOZZ Marketing. Todos os direitos reservados.</p>
           <div className="flex gap-8">
@@ -568,7 +568,7 @@ function Footer() {
             <a href="#" className="hover:text-foreground transition-colors">Termos</a>
           </div>
         </div>
-        <div className="pt-4 border-t border-border/40 flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-[0.25em] text-muted-foreground/80">
+        <div className="pt-4 border-t border-border/40 flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
           <p>Branding Estratégico • Tráfego Pago • Google Ads • Meta Ads • Performance • Inteligência Artificial • Posicionamento</p>
           <p>Belo Horizonte — MG</p>
         </div>
