@@ -667,7 +667,7 @@ function Index() {
         <Problem />
         <Interstitial>
           Marcas fortes não perseguem clientes.<br />
-          <span className="text-primary">Elas atraem mercado.</span>
+          <span className="text-primary">Elas atraem.</span>
         </Interstitial>
         <Solution />
         <Cases />
