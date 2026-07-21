@@ -186,10 +186,10 @@ function Hero() {
             <span className="text-primary">Precisa de<br />mais mercado.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base text-muted-foreground leading-relaxed">
-            O mercado só escuta quem sabe ocupar espaço. Unimos <span className="text-foreground">Branding</span>,{" "}
-            <span className="text-foreground">Tráfego Pago</span> e <span className="text-foreground">Performance Estratégica</span>{" "}
-            (Google Ads e Meta Ads) para transformar a sua marca na única VOZZ dentro da mente do seu cliente e escalamos o{" "}
-            <span className="text-foreground underline underline-offset-4 decoration-primary">seu faturamento.</span>
+            O mercado só escuta quem sabe ocupar espaço. Unimos <span className="text-foreground">Posicionamento</span> e a{" "}
+            <span className="text-foreground">Performance</span> do <span className="text-foreground">Tráfego Pago</span>{" "}
+            para transformar a sua marca na única VOZZ dentro da mente do seu cliente e{" "}
+            <span className="text-foreground underline underline-offset-4 decoration-primary">escalar o seu faturamento com previsibilidade</span>, sem depender de "viralizar".
           </p>
 
           <a
